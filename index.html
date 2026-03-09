@@ -1,0 +1,827 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Practice - Ramadan Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night-1: #0f1f4b;
+    --night-2: #1b2f69;
+    --night-3: #2a468a;
+    --gold: #f6d365;
+    --moon: #ffe9a8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #6b7280;
+    --line: #dce8ff;
+    --good: #16a34a;
+    --bad: #dc2626;
+    --purple: #7c5cff;
+    --blue: #4f7cff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(246, 211, 101, 0.22), transparent 30%),
+      radial-gradient(circle at 84% 10%, rgba(126, 166, 255, 0.24), transparent 33%),
+      linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 48%, var(--night-3) 100%);
+    overflow-x: hidden;
+  }
+
+  .ramadan-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .moon {
+    position: absolute;
+    right: 58px;
+    top: 36px;
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    background: var(--moon);
+    box-shadow: 0 0 30px rgba(246, 211, 101, 0.65);
+  }
+
+  .moon::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 26px;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: #162b5f;
+  }
+
+  .star {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffe9a8;
+    box-shadow: 0 0 8px rgba(255, 233, 168, 0.8);
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+
+  .s1 { top: 64px; left: 10%; }
+  .s2 { top: 130px; left: 18%; animation-delay: 0.4s; }
+  .s3 { top: 88px; left: 33%; animation-delay: 1.2s; }
+  .s4 { top: 142px; left: 45%; animation-delay: 1s; }
+  .s5 { top: 60px; left: 56%; animation-delay: 0.6s; }
+  .s6 { top: 126px; left: 68%; animation-delay: 1.5s; }
+  .s7 { top: 180px; left: 79%; animation-delay: 0.8s; }
+  .s8 { top: 230px; left: 24%; animation-delay: 1.8s; }
+  .s9 { top: 246px; left: 59%; animation-delay: 0.9s; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.45); }
+  }
+
+  .lantern {
+    position: absolute;
+    top: -16px;
+    width: 30px;
+    height: 56px;
+    border-radius: 8px;
+    border: 2px solid var(--gold);
+    background: linear-gradient(180deg, #fff7d5, #ffd76a);
+    box-shadow: 0 0 15px rgba(246, 211, 101, 0.45);
+    animation: sway 3.8s ease-in-out infinite;
+    transform-origin: top center;
+  }
+
+  .lantern::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 18px;
+    background: rgba(255,255,255,0.7);
+  }
+
+  .lantern::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffd76a;
+  }
+
+  .l1 { left: 7%; }
+  .l2 { left: 92%; animation-delay: 1.2s; }
+  .l3 { left: 82%; animation-delay: 2.1s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  .mosque {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 94px;
+    background:
+      radial-gradient(circle at 10% 100%, rgba(12,22,55,0.95) 0 34px, transparent 35px),
+      radial-gradient(circle at 26% 100%, rgba(12,22,55,0.95) 0 28px, transparent 29px),
+      radial-gradient(circle at 44% 100%, rgba(12,22,55,0.95) 0 40px, transparent 41px),
+      radial-gradient(circle at 62% 100%, rgba(12,22,55,0.95) 0 30px, transparent 31px),
+      radial-gradient(circle at 81% 100%, rgba(12,22,55,0.95) 0 36px, transparent 37px),
+      linear-gradient(180deg, rgba(12,22,55,0), rgba(12,22,55,0.95) 48%);
+    opacity: 0.5;
+  }
+
+  .bubbles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.12;
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(110vh) scale(1); opacity: 0.12; }
+    100% { transform: translateY(-20vh) scale(1.1); opacity: 0; }
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 22px 16px 58px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a2e69 0%, #2d4fa5 60%, #4b6ee8 100%);
+    border-radius: 24px;
+    padding: 26px 30px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 32px rgba(12, 22, 54, 0.42);
+  }
+
+  .header h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    color: #fff;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header p {
+    color: rgba(255,255,255,0.9);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    padding: 22px 26px;
+    margin-bottom: 18px;
+  }
+
+  .progress-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .progress-title h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    color: #213770;
+  }
+
+  #progressPercent {
+    font-weight: 900;
+    color: #1d4ed8;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 14px;
+    background: #dbeafe;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #f6d365, #60e3b2, #4f7cff);
+    transition: width 0.25s ease;
+  }
+
+  #progressMeta {
+    margin-top: 8px;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .student-card h2,
+  .activity-badge,
+  .activity-title {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .student-card h2 {
+    font-size: 1.15rem;
+    color: #3558a8;
+    margin-bottom: 16px;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    background: #f8fbff;
+  }
+
+  .field input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.18);
+    background: #fff;
+  }
+
+  .activity {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .activity::before {
+    content: "";
+    position: absolute;
+    right: -22px;
+    top: -24px;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(183,156,255,0.45), rgba(183,156,255,0));
+  }
+
+  .activity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #4f7cff, #7c5cff);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 1rem;
+    padding: 5px 16px 5px 9px;
+    margin-bottom: 12px;
+  }
+
+  .activity-badge .num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .activity-title {
+    display: inline-block;
+    background: var(--gold);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+
+  .sentence-list { list-style: none; }
+
+  .sentence-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .sentence-item:last-child { border-bottom: none; }
+
+  .num-badge {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: linear-gradient(135deg, #4f7cff, #7c5cff);
+    font-weight: 800;
+    font-size: 0.86rem;
+  }
+
+  .word-select,
+  .blank-input {
+    border: none;
+    border-bottom: 2.5px solid #6c87ff;
+    background: transparent;
+    outline: none;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #5c4fe2;
+    text-align: center;
+    padding: 2px 4px;
+  }
+
+  .word-select { min-width: 86px; }
+  .blank-input { width: 96px; }
+
+  .word-select.correct,
+  .blank-input.correct { border-color: var(--good); color: var(--good); }
+
+  .word-select.wrong,
+  .blank-input.wrong { border-color: var(--bad); color: var(--bad); }
+
+  .paragraph-text {
+    font-size: 1.03rem;
+    line-height: 2.35;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .para-word { font-weight: 900; }
+  .para-hint { color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+
+  .fb { font-size: 1rem; margin-left: 3px; }
+  .fb.correct::after { content: " ✅"; }
+  .fb.wrong::after { content: " ❌"; }
+
+  .submit-wrap {
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  #submitBtn {
+    border: none;
+    border-radius: 16px;
+    padding: 14px 34px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    color: #fff;
+    background: linear-gradient(135deg, #7c5cff, #4f7cff);
+    box-shadow: 0 8px 22px rgba(79, 124, 255, 0.38);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #submitBtn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(79, 124, 255, 0.45); }
+  #submitBtn:active { transform: scale(0.98); }
+
+  .score-banner {
+    display: none;
+    margin-top: 14px;
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-align: center;
+    color: #fff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #f6d365, #ff8a80);
+    box-shadow: 0 8px 22px rgba(255, 138, 128, 0.35);
+  }
+
+  .score-banner.show { display: block; }
+
+  @media (max-width: 720px) {
+    .fields { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.6rem; }
+    .card { padding: 18px 16px; }
+    .paragraph-text { line-height: 2.05; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ramadan-layer" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="star s1"></div><div class="star s2"></div><div class="star s3"></div>
+  <div class="star s4"></div><div class="star s5"></div><div class="star s6"></div>
+  <div class="star s7"></div><div class="star s8"></div><div class="star s9"></div>
+  <div class="lantern l1"></div><div class="lantern l2"></div><div class="lantern l3"></div>
+  <div class="mosque"></div>
+</div>
+
+<div class="bubbles" id="bubbles"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+  <header class="header">
+    <h1>English Grammar Practice - Ramadan Edition</h1>
+    <p>Past Continuous · was / were · when and while</p>
+  </header>
+
+  <section class="card">
+    <div class="progress-title">
+      <h2>Progress</h2>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="progressMeta">0 / 22 answered</div>
+  </section>
+
+  <section class="card student-card">
+    <h2>Student Information</h2>
+    <div class="fields">
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="stu-name" placeholder="e.g. Sara Ahmed">
+      </div>
+      <div class="field">
+        <label>Class / Grade</label>
+        <input type="text" id="stu-class" placeholder="e.g. 6B">
+      </div>
+      <div class="field">
+        <label>Student ID</label>
+        <input type="text" id="stu-id" placeholder="e.g. 2024-001">
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="stu-date">
+      </div>
+    </div>
+  </section>
+
+  <section class="card activity" id="act1">
+    <div class="activity-badge"><span class="num">1</span> Practice</div>
+    <div class="activity-title">Choose <em>was</em> or <em>were</em></div>
+    <ol class="sentence-list">
+      <li class="sentence-item" data-answer="was"><span class="num-badge">1</span>I <select class="word-select" data-q="p1-1" id="p1-1"><option value="">-</option><option>was</option><option>were</option></select> watching TV.<span class="fb" id="fb-p1-1"></span></li>
+      <li class="sentence-item" data-answer="was"><span class="num-badge">2</span>My mother <select class="word-select" data-q="p1-2" id="p1-2"><option value="">-</option><option>was</option><option>were</option></select> cooking dinner.<span class="fb" id="fb-p1-2"></span></li>
+      <li class="sentence-item" data-answer="were"><span class="num-badge">3</span>We <select class="word-select" data-q="p1-3" id="p1-3"><option value="">-</option><option>was</option><option>were</option></select> studying English.<span class="fb" id="fb-p1-3"></span></li>
+      <li class="sentence-item" data-answer="were"><span class="num-badge">4</span>The teachers <select class="word-select" data-q="p1-4" id="p1-4"><option value="">-</option><option>was</option><option>were</option></select> talking in the classroom.<span class="fb" id="fb-p1-4"></span></li>
+      <li class="sentence-item" data-answer="was"><span class="num-badge">5</span>The dog <select class="word-select" data-q="p1-5" id="p1-5"><option value="">-</option><option>was</option><option>were</option></select> sleeping on the sofa.<span class="fb" id="fb-p1-5"></span></li>
+      <li class="sentence-item" data-answer="were"><span class="num-badge">6</span>My friends <select class="word-select" data-q="p1-6" id="p1-6"><option value="">-</option><option>was</option><option>were</option></select> watching a movie.<span class="fb" id="fb-p1-6"></span></li>
+      <li class="sentence-item" data-answer="was"><span class="num-badge">7</span>The baby <select class="word-select" data-q="p1-7" id="p1-7"><option value="">-</option><option>was</option><option>were</option></select> crying.<span class="fb" id="fb-p1-7"></span></li>
+      <li class="sentence-item" data-answer="were"><span class="num-badge">8</span>The students <select class="word-select" data-q="p1-8" id="p1-8"><option value="">-</option><option>was</option><option>were</option></select> writing in their notebooks.<span class="fb" id="fb-p1-8"></span></li>
+    </ol>
+  </section>
+
+  <section class="card activity" id="act2">
+    <div class="activity-badge"><span class="num">2</span> Practice</div>
+    <div class="activity-title">Complete with <em>when</em> or <em>while</em></div>
+    <ol class="sentence-list">
+      <li class="sentence-item"><span class="num-badge">1</span>I was watching TV <input class="blank-input" data-answer="when" id="p2-1" placeholder="___"> my friend called me.<span class="fb" id="fb-p2-1"></span></li>
+      <li class="sentence-item"><span class="num-badge">2</span>The teacher was explaining the lesson <input class="blank-input" data-answer="while" id="p2-2" placeholder="___"> the students were taking notes.<span class="fb" id="fb-p2-2"></span></li>
+      <li class="sentence-item"><span class="num-badge">3</span>The teacher was explaining the lesson <input class="blank-input" data-answer="when" id="p2-3" placeholder="___"> a student asked a question.<span class="fb" id="fb-p2-3"></span></li>
+      <li class="sentence-item"><span class="num-badge">4</span>The phone rang <input class="blank-input" data-answer="when" id="p2-4" placeholder="___"> I was doing my homework.<span class="fb" id="fb-p2-4"></span></li>
+      <li class="sentence-item"><span class="num-badge">5</span><input class="blank-input" data-answer="while" id="p2-5" placeholder="___"> my mother was cooking dinner, my sister was setting the table.<span class="fb" id="fb-p2-5"></span></li>
+      <li class="sentence-item"><span class="num-badge">6</span><input class="blank-input" data-answer="while" id="p2-6" placeholder="___"> my sister was studying, I was surfing the net.<span class="fb" id="fb-p2-6"></span></li>
+      <li class="sentence-item"><span class="num-badge">7</span>I was reading a book <input class="blank-input" data-answer="when" id="p2-7" placeholder="___"> my friend sent me a message.<span class="fb" id="fb-p2-7"></span></li>
+    </ol>
+  </section>
+
+  <section class="card activity" id="act3">
+    <div class="activity-badge"><span class="num">3</span> Practice</div>
+    <div class="activity-title">Complete the paragraph with the correct form</div>
+    <p class="paragraph-text">
+      Yesterday evening, the <span class="para-word">students</span>
+      <input class="blank-input" data-answer="were studying" id="p3-1" placeholder="______" style="width:132px">
+      <span class="para-hint">(study)</span> <span class="fb" id="fb-p3-1"></span>
+      in the classroom. The <span class="para-word">teacher</span>
+      <input class="blank-input" data-answer="was writing" id="p3-2" placeholder="______" style="width:122px">
+      <span class="para-hint">(write)</span> <span class="fb" id="fb-p3-2"></span>
+      on the board while the <span class="para-word">children</span>
+      <input class="blank-input" data-answer="were listening" id="p3-3" placeholder="______" style="width:142px">
+      <span class="para-hint">(listen)</span> <span class="fb" id="fb-p3-3"></span>
+      carefully. Suddenly, the <span class="para-word">door</span>
+      <input class="blank-input" data-answer="opened" id="p3-4" placeholder="______" style="width:102px">
+      <span class="para-hint">(open)</span> <span class="fb" id="fb-p3-4"></span>
+      and the <span class="para-word">principal</span>
+      <input class="blank-input" data-answer="walked" id="p3-5" placeholder="______" style="width:102px">
+      <span class="para-hint">(walk)</span> <span class="fb" id="fb-p3-5"></span>
+      into the room. The students
+      <input class="blank-input" data-answer="were working" id="p3-6" placeholder="______" style="width:132px">
+      <span class="para-hint">(work)</span> <span class="fb" id="fb-p3-6"></span>
+      quietly when he
+      <input class="blank-input" data-answer="arrived" id="p3-7" placeholder="______" style="width:102px">
+      <span class="para-hint">(arrive)</span> <span class="fb" id="fb-p3-7"></span>.
+    </p>
+  </section>
+
+  <div class="submit-wrap">
+    <button id="submitBtn" onclick="submitAll()">Submit Worksheet</button>
+  </div>
+
+  <div class="score-banner" id="totalScore"></div>
+</div>
+
+<script>
+// Decorative floating bubbles
+const bubbleColors = ['#F6D365','#9FB5FF','#67E8F9','#FDE68A','#C4B5FD'];
+for (let i = 0; i < 34; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = 24 + Math.random() * 70;
+  b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${bubbleColors[i%bubbleColors.length]};animation-duration:${8+Math.random()*14}s;animation-delay:${Math.random()*12}s;`;
+  document.getElementById('bubbles').appendChild(b);
+}
+
+// Set date
+document.getElementById('stu-date').value = new Date().toISOString().split('T')[0];
+
+const answers = {
+  1: { 'p1-1':'was','p1-2':'was','p1-3':'were','p1-4':'were','p1-5':'was','p1-6':'were','p1-7':'was','p1-8':'were' },
+  2: { 'p2-1':'when','p2-2':'while','p2-3':'when','p2-4':'when','p2-5':'while','p2-6':'while','p2-7':'when' },
+  3: { 'p3-1':'were studying','p3-2':'was writing','p3-3':'were listening','p3-4':'opened','p3-5':'walked','p3-6':'were working','p3-7':'arrived' }
+};
+
+// Paste your Google Apps Script Web App URL here.
+// Example: https://script.google.com/macros/s/XXXX/exec
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwAz4UEWYUhgM73JVRX-mwdzoXdF4-Yk5jQRbn6wQdLE5xCxraXetAY7pGGZsrvAxjD/exec';
+
+const allQuestionIds = Object.values(answers).flatMap(group => Object.keys(group));
+
+function updateProgress() {
+  let answered = 0;
+  allQuestionIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && el.value.trim() !== '') answered++;
+  });
+
+  const total = allQuestionIds.length;
+  const pct = Math.round((answered / total) * 100);
+
+  document.getElementById('progressFill').style.width = `${pct}%`;
+  document.getElementById('progressPercent').textContent = `${pct}%`;
+  document.getElementById('progressMeta').textContent = `${answered} / ${total} answered`;
+}
+
+function markField(el, ok) {
+  const baseClass = el.tagName === 'SELECT' ? 'word-select' : 'blank-input';
+  el.className = `${baseClass} ${ok ? 'correct' : 'wrong'}`;
+}
+
+function checkPractice(num) {
+  const key = answers[num];
+  let correct = 0;
+
+  for (const [id, ans] of Object.entries(key)) {
+    const el = document.getElementById(id);
+    const fb = document.getElementById('fb-' + id);
+    const value = el.value.trim().toLowerCase();
+    const ok = value === ans;
+
+    markField(el, ok);
+    fb.className = ok ? 'fb correct' : 'fb wrong';
+    if (ok) correct++;
+  }
+
+  return { correct, total: Object.keys(key).length };
+}
+
+function submitAll() {
+  const p1 = checkPractice(1);
+  const p2 = checkPractice(2);
+  const p3 = checkPractice(3);
+
+  const totalCorrect = p1.correct + p2.correct + p3.correct;
+  const totalQuestions = p1.total + p2.total + p3.total;
+  const pct = Math.round((totalCorrect / totalQuestions) * 100);
+
+  const score = document.getElementById('totalScore');
+  score.textContent = `Total Score: ${totalCorrect}/${totalQuestions} (${pct}%)`;
+  score.className = 'score-banner show';
+
+  triggerConfetti();
+  playSubmitSound();
+  sendToGoogleSheet(totalCorrect, totalQuestions, pct);
+}
+
+function buildAnswerMap() {
+  const map = {};
+  allQuestionIds.forEach((id) => {
+    const el = document.getElementById(id);
+    map[id] = el ? el.value.trim() : '';
+  });
+  return map;
+}
+
+function updateSheetStatus(message) {
+  const score = document.getElementById('totalScore');
+  score.textContent = `${score.textContent} • ${message}`;
+}
+
+async function sendToGoogleSheet(totalCorrect, totalQuestions, pct) {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PASTE_')) {
+    updateSheetStatus('Google Sheet URL not set.');
+    return;
+  }
+
+  const payload = {
+    name: (document.getElementById('stu-name').value || '').trim(),
+    class: (document.getElementById('stu-class').value || '').trim(),
+    studentId: (document.getElementById('stu-id').value || '').trim(),
+    date: document.getElementById('stu-date').value || '',
+    score: `${totalCorrect}/${totalQuestions}`,
+    percentage: `${pct}%`,
+    answers: JSON.stringify(buildAnswerMap()),
+    timestamp: new Date().toISOString()
+  };
+
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) throw new Error('Fetch failed');
+    updateSheetStatus('Saved to Google Sheet.');
+  } catch (err) {
+    // Fallback for strict CORS setups: submit as regular form post.
+    try {
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = APPS_SCRIPT_URL;
+      form.target = '_blank';
+      form.style.display = 'none';
+
+      Object.entries(payload).forEach(([key, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = value;
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+      document.body.removeChild(form);
+      updateSheetStatus('Opened sheet submit fallback.');
+    } catch (fallbackErr) {
+      updateSheetStatus('Could not send to Google Sheet.');
+    }
+  }
+}
+function playSubmitSound() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  const ctx = new AudioCtx();
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.value = 0;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    const start = ctx.currentTime + i * 0.11;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.12, start + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+
+    osc.start(start);
+    osc.stop(start + 0.24);
+  });
+}
+
+function triggerConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = [];
+  const cols = ['#4FC3F7','#FFD600','#43E97B','#FF6B6B','#A78BFA','#FFA726','#26C6DA'];
+
+  for (let i = 0; i < 200; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: 7 + Math.random() * 10,
+      h: 6 + Math.random() * 8,
+      color: cols[Math.floor(Math.random() * cols.length)],
+      rot: Math.random() * 360,
+      vx: (Math.random() - 0.5) * 4,
+      vy: 3 + Math.random() * 5,
+      vr: (Math.random() - 0.5) * 8,
+      alpha: 1
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+
+    pieces.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+
+      if (p.y < canvas.height) alive = true;
+      else p.alpha -= 0.02;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+
+    if (alive || pieces.some((p) => p.alpha > 0)) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  draw();
+}
+
+function attachProgressListeners() {
+  allQuestionIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+}
+
+attachProgressListeners();
+updateProgress();
+
+window.addEventListener('resize', () => {
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
